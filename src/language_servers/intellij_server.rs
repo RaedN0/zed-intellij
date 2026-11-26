@@ -13,9 +13,9 @@ pub struct IntelliJServer {
 impl IntelliJServer {
     pub const LANGUAGE_SERVER_ID: &'static str = "intellij-server";
 
-    // Server build 271.2085.0 of "Java and Kotlin by IntelliJ IDEA"
-    // (VS Code marketplace id: JetBrains.intellij-server, wrapper 1.0.86,
-    // published 2026-11-03; product version 2027.1 — a full platform branch on
+    // Server build 271.3588.0 of "Java and Kotlin by IntelliJ IDEA"
+    // (VS Code marketplace id: JetBrains.intellij-server, wrapper 1.0.162,
+    // published 2026-11-25; product version 2027.1 — a full platform branch on
     // from 1.0's 2026.3).
     //
     // NOTE (no more source-roots patch): 1.0 (263.7084.0) needed a local rebuild
@@ -39,13 +39,22 @@ impl IntelliJServer {
     // still accepts `--stdio` / `--eula`, so the proxy keeps its place on the
     // pipe — but diagnostics cached by the proxy may predate a server restart.
     //
+    // NOTE (271.3588.0, from 271.2085.0): patch-level bump inside the same
+    // 2027.1 platform branch — verified against the wrapper 1.0.162 bundle:
+    // `bin/intellij-server`, `bin/lsp-router` and `bin/restarter` are still the
+    // entry points, `product-info.json` is unchanged in the parts this
+    // extension depends on (mainClass, `--stdio`), the distribution still ships
+    // its own `jbr/` (Java 25, per `minRequiredJavaVersion`), and EULA.txt is
+    // byte-identical — so `EULA_SHA256_16` does not move.
+    //
     // License: the server needs an IDEA Ultimate license after the 30-day trial
     // (launcher enforces it like the EULA).
-    pub const SERVER_VERSION: &'static str = "271.2085.0";
-    // First 16 hex chars of sha256(EULA.txt) of build 271.2085.0. The launcher
+    pub const SERVER_VERSION: &'static str = "271.3588.0";
+    // First 16 hex chars of sha256(EULA.txt) of build 271.3588.0. The launcher
     // enforces the EULA before the LSP handshake; passing the hash via
     // `--eula=<hash>` records acceptance for this user+machine. Unchanged from
-    // 263.7084.0 (verified against the extracted 271.2085.0 distro).
+    // 263.7084.0 and 271.2085.0 (verified against the EULA.txt inside the
+    // wrapper 1.0.162 bundle).
     //
     // FALLBACK ONLY — [`eula_hash`](Self::eula_hash) prefers the hash computed
     // from the EULA.txt of whatever distribution is actually installed, so a

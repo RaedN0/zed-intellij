@@ -11,8 +11,8 @@ use language_servers::{util, IntelliJServer, Proxy};
 /// 1. `lsp.intellij-server.settings.java_home` — per-project override,
 /// 2. `$JAVA_HOME` from the worktree's shell environment (set by login shells,
 ///    sdkman, IDE wrappers, …),
-/// 3. the JDK the server distribution ships (`jbr/`, present since
-///    271.2085.0), so a machine without `JAVA_HOME` still starts.
+/// 3. the JDK the server distribution ships (`jbr/`, present since the
+///    271 branch), so a machine without `JAVA_HOME` still starts.
 ///
 /// For sources 1 and 2 the extension sandbox can't stat absolute paths (WASI
 /// preopens only the work dir), so existence is not verified here — the

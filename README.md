@@ -133,9 +133,10 @@ release's binaries.
 ### Requirements
 
 - The server distribution is downloaded at runtime from JetBrains: build
-  `271.2085.0` (product version 2027.1). It is stable but **requires an
+  `271.3588.0` (product version 2027.1). It is stable but **requires an
   IntelliJ IDEA Ultimate license** after a 30-day trial (enforced by the
-  launcher, like the EULA).
+  launcher, like the EULA). Bumping the pin re-downloads the ~390 MB
+  distribution, because the install directory is named after the build.
 - `JAVA_HOME` / JDK resolution (used for the server's `JAVA_HOME`, its Maven
   import forks via `JB_MAVEN_JAVA_HOME`, and `defaultSdk`):
   1. `lsp.intellij-server.settings.java_home` per project,

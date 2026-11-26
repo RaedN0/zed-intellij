@@ -9,8 +9,9 @@ authors = ["mschoerghuber"]
 # Grammars themselves come from the official `kotlin`/`java` extensions; only
 # install this alongside them.
 #
-# NOTE (0.2.0): tracks "Java and Kotlin by IntelliJ IDEA" build 271.2085.0
-# (wrapper 1.0.86, 2026-11-03; product version 2027.1). EAP builds no longer
+# NOTE (0.2.0): tracks "Java and Kotlin by IntelliJ IDEA" build 271.3588.0
+# (wrapper 1.0.162, 2026-11-25; product version 2027.1; patch bumps inside that
+# branch do not change this extension version). EAP builds no longer
 # expire; instead the server requires an IDEA Ultimate license after a 30-day
 # trial (enforced by the launcher like the EULA). 271 onboards Java/Kotlin
 # source roots itself (the 263-era local importer patch is obsolete) and ships
