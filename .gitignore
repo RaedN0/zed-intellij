@@ -7,5 +7,8 @@ target/
 # Local dev-seeded binaries (built from proxy/ and bridge/)
 bin/
 
+# Python bytecode from scripts/
+__pycache__/
+
 # macOS
 .DS_Store
