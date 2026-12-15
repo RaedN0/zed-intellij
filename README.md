@@ -120,7 +120,7 @@ once that release exists:
 ```sh
 # bump Cargo.toml + extension.toml to the same version, then
 commit … && git push origin main
-git tag v0.4.0 && git push origin v0.4.0   # CI attaches the archives
+git tag v0.5.0 && git push origin v0.5.0   # CI attaches the archives
 ```
 
 A local `bin/intellij-native` still wins over the downloaded copy (dev
@@ -133,9 +133,9 @@ release's binaries.
 ### Requirements
 
 - The server distribution is downloaded at runtime from JetBrains: build
-  `271.3588.0` (product version 2027.1). It is stable but **requires an
+  `271.5315.0` (product version 2027.1). It is stable but **requires an
   IntelliJ IDEA Ultimate license** after a 30-day trial (enforced by the
-  launcher, like the EULA). Bumping the pin re-downloads the ~390 MB
+  launcher, like the EULA). Bumping the pin re-downloads the ~400 MB
   distribution, because the install directory is named after the build.
 - `JAVA_HOME` / JDK resolution (used for the server's `JAVA_HOME`, its Maven
   import forks via `JB_MAVEN_JAVA_HOME`, and `defaultSdk`):

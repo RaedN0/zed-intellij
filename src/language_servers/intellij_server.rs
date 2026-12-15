@@ -13,9 +13,9 @@ pub struct IntelliJServer {
 impl IntelliJServer {
     pub const LANGUAGE_SERVER_ID: &'static str = "intellij-server";
 
-    // Server build 271.3588.0 of "Java and Kotlin by IntelliJ IDEA"
-    // (VS Code marketplace id: JetBrains.intellij-server, wrapper 1.0.162,
-    // published 2026-11-25; product version 2027.1 — a full platform branch on
+    // Server build 271.5315.0 of "Java and Kotlin by IntelliJ IDEA"
+    // (VS Code marketplace id: JetBrains.intellij-server, wrapper 1.0.238,
+    // published 2026-12-15; product version 2027.1 — a full platform branch on
     // from 1.0's 2026.3).
     //
     // NOTE (no more source-roots patch): 1.0 (263.7084.0) needed a local rebuild
@@ -47,19 +47,33 @@ impl IntelliJServer {
     // its own `jbr/` (Java 25, per `minRequiredJavaVersion`), and EULA.txt is
     // byte-identical — so `EULA_SHA256_16` does not move.
     //
+    // NOTE (271.5315.0, from 271.3588.0): patch-level bump inside the same
+    // 2027.1 platform branch, verified against the wrapper 1.0.238 bundle:
+    // same flat archive layout, `bin/intellij-server`, `bin/lsp-router` and
+    // `bin/restarter` are still the entry points (a new `bin/warmup.py` sits
+    // beside them), `product-info.json` still reports 2027.1 with the same
+    // launcher, and the bundled `jbr/` (Java 25) is unchanged. EULA.txt DID
+    // change this time, so `EULA_SHA256_16` moved. Content delta: the server
+    // now bundles `bazel.java` / `bazel.java.lsp` (Bazel project import, a
+    // third build system alongside Gradle/Maven, selected via `intellij.projects`
+    // `{"type": "bazel", "path": …}` + optional `project-path`), the `junit`
+    // plugin was folded into `testing-jvm`, the Kotlin plugin was repackaged
+    // (`plugins/kotlin/lib/` → `plugins/kotlin/lib/modules/`, kotlinc analysis
+    // API split), and `kotlin.lsp` grew its own gradle/maven import jars.
+    //
     // License: the server needs an IDEA Ultimate license after the 30-day trial
     // (launcher enforces it like the EULA).
-    pub const SERVER_VERSION: &'static str = "271.3588.0";
-    // First 16 hex chars of sha256(EULA.txt) of build 271.3588.0. The launcher
+    pub const SERVER_VERSION: &'static str = "271.5315.0";
+    // First 16 hex chars of sha256(EULA.txt) of build 271.5315.0. The launcher
     // enforces the EULA before the LSP handshake; passing the hash via
     // `--eula=<hash>` records acceptance for this user+machine. Unchanged from
-    // 263.7084.0 and 271.2085.0 (verified against the EULA.txt inside the
-    // wrapper 1.0.162 bundle).
+    // 263.7084.0 through 271.3588.0, but build 271.5315.0 ships a new
+    // EULA.txt (verified against the wrapper 1.0.238 bundle).
     //
     // FALLBACK ONLY — [`eula_hash`](Self::eula_hash) prefers the hash computed
     // from the EULA.txt of whatever distribution is actually installed, so a
     // version bump cannot leave this value stale.
-    pub const EULA_SHA256_16: &'static str = "cd82e6cdaf2790f1";
+    pub const EULA_SHA256_16: &'static str = "34d850193ee04897";
 
     pub fn new() -> Self {
         IntelliJServer {

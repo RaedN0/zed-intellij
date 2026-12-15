@@ -1,7 +1,7 @@
 id = "intellij-server"
 name = "IntelliJ Server (Java and Kotlin)"
 description = "JetBrains' standalone IntelliJ language server for Java and Kotlin ('Java and Kotlin by IntelliJ IDEA')."
-version = "0.4.0"
+version = "0.5.0"
 schema_version = 1
 authors = ["mschoerghuber"]
 
@@ -24,6 +24,14 @@ authors = ["mschoerghuber"]
 # `intellij.buildTool` are forwarded as initialization options so monorepos
 # import correctly. Bump this together with Cargo.toml: the native binary is
 # fetched from the release tagged `v<version>`, so the two must agree.
+#
+# NOTE (0.5.0): bumps the server pin to build 271.5315.0 (wrapper 1.0.238,
+# 2026-12-15; still product 2027.1, so no platform-branch jump). The build adds
+# Bazel project import — `intellij.projects` entries now take
+# `{"type": "bazel", "path": "<workspace root>"}` with an optional
+# `project-path` (`.bazelproject`) — folds the `junit` plugin into
+# `testing-jvm`, and repackages the Kotlin plugin into `lib/modules/`. Its
+# EULA.txt changed, so the fallback hash in intellij_server.rs moved with it.
 #
 # NOTE (0.4.0) — the two native helpers are now ONE executable,
 # `intellij-native` (native/ in this repo, was proxy/ + bridge/):
